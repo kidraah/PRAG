@@ -16,6 +16,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/kidraah/PRAG/releases/latest"><b>Download</b></a> ·
+  <a href="https://kidraah.com/prag/"><b>Try it in your browser</b></a> ·
   <a href="#park">Park</a> ·
   <a href="#retrieve">Retrieve</a> ·
   <a href="#act">Act</a> ·
@@ -154,7 +156,12 @@ Drag one tile, or a whole multi-selection from different folders, out of the not
 
 ## Install
 
-**Requirements:** macOS 14 Sonoma or later on Apple Silicon, plus a Swift 6 toolchain (Xcode 16+ or the matching Command Line Tools).
+**Requirements:** macOS 14 Sonoma or later on Apple Silicon.
+
+1. Get the disk image from [the latest release](https://github.com/kidraah/PRAG/releases/latest) and drag **PRAG** into **Applications**.
+2. It isn't notarized, so macOS blocks the first launch. Open PRAG once, then go to **System Settings › Privacy & Security** and click **Open Anyway**.
+
+Or build it yourself with a Swift 6 toolchain (Xcode 16+ or the matching Command Line Tools):
 
 ```sh
 git clone https://github.com/kidraah/PRAG.git
@@ -167,7 +174,7 @@ make run        # build, bundle build/PRAG.app, launch
 | `make app` | Build and ad-hoc sign `build/PRAG.app` |
 | `make run` | Build, then (re)launch the app |
 | `make test` | Run the test suite (works with Command Line Tools only) |
-| `make dmg` | Package `build/PRAG.dmg` |
+| `make dmg` | Package `build/PRAG-<version>.dmg` |
 
 PRAG lives in the menu bar (no Dock icon). The first time you stash a Finder selection with the hotkey, macOS asks to let PRAG control Finder; that's the only permission it needs.
 
