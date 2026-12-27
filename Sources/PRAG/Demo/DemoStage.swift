@@ -222,7 +222,7 @@ private struct DemoCursorView: View {
 }
 
 private struct RippleView: View {
-    @State private var grow = false
+    @ViewState private var grow = false
 
     var body: some View {
         Circle()

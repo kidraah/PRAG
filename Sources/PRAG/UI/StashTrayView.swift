@@ -78,7 +78,7 @@ struct StashTrayView: View {
 private struct ItemTile: View {
     let state: AppState
     let item: StashedItem
-    @State private var hover = false
+    @ViewState private var hover = false
 
     private var selected: Bool { state.selection.contains(item.id) }
     private var fresh: Bool { state.freshItemIDs.contains(item.id) }
@@ -169,7 +169,7 @@ private struct ItemTile: View {
 /// macOS window-style close button. The × is always drawn so it never flickers in and out.
 private struct CloseDot: View {
     let action: () -> Void
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         Button(action: action) {
@@ -221,7 +221,7 @@ private struct CheckDot: View {
 private struct JobTile: View {
     let state: AppState
     let job: PipelineJob
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         VStack(spacing: 6) {
@@ -268,7 +268,7 @@ private struct JobTile: View {
 private struct ItemRow: View {
     let state: AppState
     let item: StashedItem
-    @State private var hover = false
+    @ViewState private var hover = false
     private var selected: Bool { state.selection.contains(item.id) }
 
     var body: some View {

@@ -74,7 +74,7 @@ struct BandButton: View {
     var active = false
     var help: String = ""
     let action: () -> Void
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         Button(action: action) {

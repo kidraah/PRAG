@@ -6,7 +6,7 @@ import PRAGCore
 /// Format conversions fold into one "Convert" pill that expands in place.
 struct ActionBarView: View {
     let state: AppState
-    @State private var convertOpen = false
+    @ViewState private var convertOpen = false
 
     private var kinds: Set<ItemKind> { state.actionKinds }
     private var count: Int { state.actionTargets.count }
@@ -164,7 +164,7 @@ private struct Pill: View {
     var disclosure = false
     var help: String = ""
     let action: () -> Void
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         Button(action: action) {
@@ -223,7 +223,7 @@ private struct IconPill: View {
     let symbol: String
     var help: String = ""
     let action: () -> Void
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         Button(action: action) {

@@ -41,7 +41,7 @@ struct ThumbnailView: View {
     var side: CGFloat
     var corner: CGFloat
 
-    @State private var image: NSImage?
+    @ViewState private var image: NSImage?
 
     var body: some View {
         ZStack {

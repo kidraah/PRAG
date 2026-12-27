@@ -114,7 +114,7 @@ enum ShelfSpace {
 /// Shown while a drag approaches: a magnetic swell with a hint below the camera.
 private struct PeekView: View {
     let geometry: NotchGeometry
-    @State private var pulse = false
+    @ViewState private var pulse = false
 
     var body: some View {
         VStack(spacing: 0) {

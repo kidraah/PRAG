@@ -160,9 +160,9 @@ private struct ToastView: View {
 /// Reverts on its own after a few seconds or when the pointer leaves.
 private struct ClearAllButton: View {
     let confirm: () -> Void
-    @State private var armed = false
-    @State private var hover = false
-    @State private var revert: DispatchWorkItem?
+    @ViewState private var armed = false
+    @ViewState private var hover = false
+    @ViewState private var revert: DispatchWorkItem?
     @Namespace private var ns
 
     var body: some View {

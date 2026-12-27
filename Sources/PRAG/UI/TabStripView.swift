@@ -5,8 +5,8 @@ import PRAGCore
 /// then the user's own groups. Drop files or shelf tiles on a tab to park them there.
 struct TabStripView: View {
     let state: AppState
-    @State private var editing: UUID?
-    @State private var draftName = ""
+    @ViewState private var editing: UUID?
+    @ViewState private var draftName = ""
     @FocusState private var fieldFocused: Bool
 
     var body: some View {
@@ -136,7 +136,7 @@ private struct TabChip: View {
     let isDropTarget: Bool
     let action: () -> Void
     let onDoubleClick: () -> Void
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         HStack(spacing: 5) {
@@ -177,7 +177,7 @@ private struct TabChip: View {
 private struct NewTabButton: View {
     let hasSelection: Bool
     let action: () -> Void
-    @State private var hover = false
+    @ViewState private var hover = false
 
     var body: some View {
         Button(action: action) {
