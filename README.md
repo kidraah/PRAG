@@ -177,7 +177,7 @@ PRAG lives in the menu bar (no Dock icon). The first time you stash a Finder sel
 
 PRAG is **local-only**. It makes no network requests and has no analytics or accounts. OCR runs on-device through Apple's Vision framework. Files are read from where you dropped them; processed outputs go to `~/Library/Application Support/PRAG/Workspace` and are cleaned up when you remove them from the shelf.
 
-While *Auto-Catch screenshots* is on, PRAG turns off macOS's floating screenshot thumbnail (which otherwise holds new files back for about 5 seconds), and restores your previous setting when you turn it off.
+While *Auto-Catch screenshots* is on, PRAG turns off macOS's floating screenshot thumbnail (which otherwise holds new files back for about 5 seconds), and restores your previous setting when you turn it off or quit PRAG.
 
 <br>
 

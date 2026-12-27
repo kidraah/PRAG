@@ -36,7 +36,7 @@ struct SettingsPopoverView: View {
                     GridRow(alignment: .top) {
                         VStack(alignment: .leading, spacing: 6) {
                             SettingToggle("Catch new screenshots", "camera.viewfinder", $s.autoCatchScreenshots)
-                                .help("Turns off the macOS floating thumbnail while on, so captures land instantly. Restored when you turn this off.")
+                                .help("Turns off the macOS floating thumbnail while on, so captures land instantly. Restored when you turn this off or quit PRAG.")
                             SettingToggle("Clear them after 5 min", "timer", $s.screenshotExpiry)
                                 .disabled(!s.autoCatchScreenshots)
                                 .opacity(s.autoCatchScreenshots ? 1 : 0.45)

@@ -12,6 +12,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let dragMonitor = DragMonitor()
     private let hotkeys = HotkeyManager()
     private var screenshotWatcher: ScreenshotWatcherService?
+    /// Catch kill/Ctrl-C so the macOS screenshot preview is restored even when PRAG
+    /// isn't quit through the menu (AppKit skips applicationWillTerminate on signals).
+    private var signalSources: [DispatchSourceSignal] = []
     private var statusItem: NSStatusItem?
     private var hapticFiredForDrag = false
     private var moveMonitors: [Any] = []
@@ -21,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private static let hoverDwell: TimeInterval = 0.35
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        installTerminationSignalHandlers()
         state.quickLook = quickLook
         state.pointerProbe = { [weak self] in self?.pointerIsOverOpenShelf() ?? false }
         state.keyFocusRequest = { [weak self] in
@@ -138,6 +142,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         dragMonitor.stop()
         hotkeys.unregisterAll()
         screenshotWatcher?.stop()
+        // Never leave the system screenshot preview disabled once PRAG is gone.
+        ScreenshotPrefs.restoreFloatingThumbnail()
+    }
+
+    private func installTerminationSignalHandlers() {
+        for sig in [SIGTERM, SIGINT, SIGHUP] {
+            signal(sig, SIG_IGN)
+            let source = DispatchSource.makeSignalSource(signal: sig, queue: .main)
+            source.setEventHandler {
+                ScreenshotPrefs.restoreFloatingThumbnail()
+                exit(0)
+            }
+            source.resume()
+            signalSources.append(source)
+        }
     }
 
     // MARK: Screens
